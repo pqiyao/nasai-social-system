@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error</title>
+  <style lang="css">
+    * {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    svg {
+      margin: 10vh 0 10px;
+    }
+
+    h2 {
+      color: #f76260;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      margin-bottom: 40px;
+      color: #666;
+    }
+
+    button {
+      max-width: 200px;
+      color: #0984e3;
+      text-decoration: none;
+      border: 0;
+      width: 50%;
+      margin: 0 auto;
+      height: 40px;
+      border-radius: 999px;
+      background-color: #fff;
+    }
+
+    .button {
+      display: inline-block;
+      height: 40px;
+      background-color: #3498db;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      line-height: 40px;
+      font-weight: bold;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .button:active {
+      background-color: #2980b9;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .button-kefu {
+      display: none;
+      margin-top: 16px;
+      background: linear-gradient(135deg, #b2711d 0%, #d4a574 100%);
+    }
+
+    #kefu-hint {
+      display: none;
+      font-size: 13px;
+      color: #8a6a3a;
+      margin: 16px 20px 0;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+<svg t="1695345415196" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="8261" width="80" height="80"><path d="M512 0C229.376 0 0 229.376 0 512s229.376 512 512 512 512-229.376 512-512S794.624 0 512 0z m-2.048 794.624c-29.184 0-53.248-23.552-53.248-53.248 0-29.184 23.552-53.248 53.248-53.248 29.184 0 53.248 23.552 53.248 53.248 0 29.184-23.552 53.248-53.248 53.248z m37.888-166.912H472.064l-15.36-370.688c0-13.312 10.752-24.064 24.064-24.064h58.368c13.312 0 24.064 10.752 24.064 24.064l-15.36 370.688z" fill="#F76260" p-id="8262"></path></svg>
+<h2>Error!</h2>
+<p id="kefu-hint">支付失败或需人工协助，请联系客服。</p>
+<button class="button" onclick="onRechargeFailedClick()">Ok</button>
+<button id="kefu-btn" type="button" class="button button-kefu" onclick="openPayResultKefu()">联系客服</button>
+
+
+</body>
+<script src="https://js.cdn.aliyun.dcloud.net.cn/dev/uni-app/uni.webview.1.5.4.js"></script>
+<script src="./pay-result-kefu.js"></script>
+<script>
+  function notifyUniAppPayResult(action) {
+    try {
+      if (typeof uni !== 'undefined' && uni.postMessage) {
+        uni.postMessage({ data: { action: action } });
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+   function onRechargeFailedClick(url) {
+    if (notifyUniAppPayResult('pay_fail')) {
+      return;
+    }
+    var u = navigator.userAgent.toLowerCase();
+    if (/android|linux/.test(u)) {
+      try {
+        native.onRechargeFailedClick('js call flutter');
+      } catch (e) {
+        window.location.href = "/"
+      }
+    } else {
+      window.webkit.messageHandlers.onRechargeFailedClick.postMessage(url);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    notifyUniAppPayResult('pay_fail');
+  });
+</script>
+
+</html>

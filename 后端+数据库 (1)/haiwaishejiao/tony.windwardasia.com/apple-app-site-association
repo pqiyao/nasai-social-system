@@ -1,0 +1,19 @@
+{
+    "applinks": {
+        "apps": [],
+        "details": [
+            {
+                "appID": "3NUMNCM6Z4.com.jkkj.lyzk",
+                "paths": ["*"]
+            },
+	    {
+                "appID": "3NUMNCM6Z4.com.jkkj.lyzkCS",
+                "paths": ["*"]
+            },
+	    {
+                "appID": "GV7X34V23H.com.MiXun.jkprojectA",
+                "paths": ["*"]
+            }
+        ]
+    }
+}
