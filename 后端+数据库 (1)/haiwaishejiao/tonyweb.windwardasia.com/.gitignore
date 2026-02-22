@@ -1,0 +1,4 @@
+runtime/
+public/uploads/
+.env
+.idea/

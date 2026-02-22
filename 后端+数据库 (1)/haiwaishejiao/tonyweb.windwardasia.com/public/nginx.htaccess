@@ -1,0 +1,17 @@
+location ~* (runtime|application)/{
+	return 403;
+}
+location / {
+	if (!-e $request_filename){
+		rewrite  ^(.*)$  /index.php?s=$1  last;   break;
+	}
+}
+location /wss {
+  proxy_pass http://127.0.0.1:1339;
+  proxy_connect_timeout 30s;
+  proxy_read_timeout 86400s;
+  proxy_send_timeout  30s;
+  proxy_http_version 1.1;
+  proxy_set_header Upgrade $http_upgrade;
+  proxy_set_header Connection "Upgrade";
+}
