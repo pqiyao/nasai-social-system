@@ -1,0 +1,13 @@
+{
+  "scripts": {
+    "test:app-update": "node tests/app-update-policy.test.js && node tests/app-update-runtime.test.js",
+    "test:app-update-chain": "node tests/app-update-chain.test.js",
+    "test:language-preference": "node tests/language-preference.test.js",
+    "test:page-navigation": "node tests/page-navigation.test.js"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "^0.12.10",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "goeasy": "^2.13.17"
+  }
+}
