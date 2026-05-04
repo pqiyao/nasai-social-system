@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'Id' => 'ID',
+    'App_id' => 'DCloud AppID',
+    'Package_name' => '包名/Bundle ID',
+    'Platform' => '系统平台',
+    'Channel' => '分发渠道',
+    'Version_name' => '版本名称',
+    'Version_code' => '版本代码',
+    'Min_supported_version_code' => '最低允许版本代码',
+    'Update_mode' => '更新策略',
+    'Allow_ignore' => '允许忽略',
+    'Remind_after_hours' => '稍后提醒间隔',
+    'Download_strategy' => '更新跳转方式',
+    'Download_url' => 'HTTPS更新地址',
+    'Package_size' => '安装包大小（字节）',
+    'File_sha256' => 'APK SHA-256',
+    'Policy_revision' => '策略修订号',
+    'Status' => '发布状态',
+    'Publish_at' => '生效时间',
+    'Createtime' => '创建时间',
+    'Updatetime' => '更新时间',
+    'Weigh' => '排序',
+];

@@ -1,0 +1,192 @@
+<form id="{$formId}" class="form-horizontal app-release-form" role="form" data-toggle="validator" method="POST" action="">
+    <div class="release-section">
+        <div class="release-section-title"><i class="fa fa-cube"></i> 基本信息</div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('App_id')}:</label>
+                    <div class="col-xs-12 col-sm-8"><input class="form-control" name="row[app_id]" data-rule="required" value="{$row.app_id|htmlentities}"></div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Package_name')}:</label>
+                    <div class="col-xs-12 col-sm-8"><input class="form-control" name="row[package_name]" data-rule="required" value="{$row.package_name|htmlentities}"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Platform')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <select class="form-control" id="c-platform" name="row[platform]">
+                            {foreach name="platformList" item="vo" key="key"}<option value="{$key}" {if condition="$row.platform eq $key"}selected{/if}>{$vo}</option>{/foreach}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Channel')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <select class="form-control" id="c-channel" name="row[channel]">
+                            {foreach name="channelList" item="vo" key="key"}<option value="{$key}" {if condition="$row.channel eq $key"}selected{/if}>{$vo}</option>{/foreach}
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Version_name')}:</label>
+                    <div class="col-xs-12 col-sm-8"><input class="form-control" name="row[version_name]" placeholder="1.1.0" data-rule="required" value="{$row.version_name|htmlentities}"></div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Version_code')}:</label>
+                    <div class="col-xs-12 col-sm-8"><input class="form-control" type="number" min="1" name="row[version_code]" data-rule="required;integer" value="{$row.version_code|htmlentities}"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="release-section">
+        <div class="release-section-title"><i class="fa fa-shield"></i> 更新策略</div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Update_mode')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <select class="form-control" id="c-update-mode" name="row[update_mode]">
+                            {foreach name="updateModeList" item="vo" key="key"}<option value="{$key}" {if condition="$row.update_mode eq $key"}selected{/if}>{$vo}</option>{/foreach}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Min_supported_version_code')}:</label>
+                    <div class="col-xs-12 col-sm-8"><input class="form-control" type="number" min="0" name="row[min_supported_version_code]" value="{$row.min_supported_version_code|htmlentities}"><span class="help-block">低于此版本代码的客户端强制更新，0表示仅按更新策略判断。</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="row optional-policy-fields">
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Allow_ignore')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <select class="form-control" name="row[allow_ignore]">
+                            {foreach name="allowIgnoreList" item="vo" key="key"}<option value="{$key}" {if condition="$row.allow_ignore eq $key"}selected{/if}>{$vo}</option>{/foreach}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Remind_after_hours')}:</label>
+                    <div class="col-xs-12 col-sm-8"><div class="input-group"><input class="form-control" type="number" min="1" max="720" name="row[remind_after_hours]" value="{$row.remind_after_hours|htmlentities}"><span class="input-group-addon">小时</span></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="release-section">
+        <div class="release-section-title"><i class="fa fa-external-link"></i> 分发信息</div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Download_strategy')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <select class="form-control" id="c-download-strategy" name="row[download_strategy]">
+                            {foreach name="downloadStrategyList" item="vo" key="key"}<option value="{$key}" {if condition="$row.download_strategy eq $key"}selected{/if}>{$vo}</option>{/foreach}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Package_size')}:</label>
+                    <div class="col-xs-12 col-sm-8"><input class="form-control" type="number" min="0" name="row[package_size]" value="{$row.package_size|htmlentities}"></div>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-xs-12 col-sm-2">{:__('Download_url')}:</label>
+            <div class="col-xs-12 col-sm-9"><input class="form-control" type="url" name="row[download_url]" placeholder="https://" value="{$row.download_url|htmlentities}"><span class="help-block">Google Play、App Store、厂商商店或官网APK的HTTPS地址。</span></div>
+        </div>
+        <div class="form-group browser-only-field">
+            <label class="control-label col-xs-12 col-sm-2">{:__('File_sha256')}:</label>
+            <div class="col-xs-12 col-sm-9"><input class="form-control" maxlength="64" name="row[file_sha256]" value="{$row.file_sha256|htmlentities}"><span class="help-block">官网APK发布时必填，供发布人员和运维核对文件；覆盖安装仍由Android校验包名与签名证书。</span></div>
+        </div>
+    </div>
+
+    <div class="release-section">
+        <div class="release-section-title"><i class="fa fa-language"></i> 多语言更新公告</div>
+        <ul class="nav nav-tabs release-locale-tabs" role="tablist">
+            {foreach name="localeList" item="localeName" key="localeKey"}
+            <li role="presentation" class="{if condition="$localeKey eq 'zh_cn'"}active{/if}"><a href="#locale-{$localeKey}" aria-controls="locale-{$localeKey}" role="tab" data-toggle="tab">{$localeName}</a></li>
+            {/foreach}
+        </ul>
+        <div class="tab-content release-locale-content">
+            {foreach name="localeList" item="localeName" key="localeKey"}
+            <div role="tabpanel" class="tab-pane {if condition="$localeKey eq 'zh_cn'"}active{/if}" id="locale-{$localeKey}">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-2">公告标题:</label>
+                    <div class="col-xs-12 col-sm-9"><input class="form-control locale-title" maxlength="80" name="locale[{$localeKey}][title]" value="{$locales[$localeKey]['title']|htmlentities}" placeholder="发现新版本"></div>
+                </div>
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-2">更新内容:</label>
+                    <div class="col-xs-12 col-sm-9"><textarea class="form-control locale-notes" rows="5" maxlength="4000" name="locale[{$localeKey}][release_notes]" placeholder="每行一项更新内容">{$locales[$localeKey]['release_notes']|htmlentities}</textarea></div>
+                </div>
+            </div>
+            {/foreach}
+        </div>
+    </div>
+
+    <div class="release-section release-publish-section">
+        <div class="release-section-title"><i class="fa fa-calendar-check-o"></i> 发布设置</div>
+        <div class="row">
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Status')}:</label>
+                    <div class="col-xs-12 col-sm-8">
+                        <select class="form-control" name="row[status]">
+                            {foreach name="statusList" item="vo" key="key"}<option value="{$key}" {if condition="$row.status eq $key"}selected{/if}>{$vo}</option>{/foreach}
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-xs-12 col-sm-4">{:__('Publish_at')}:</label>
+                    <div class="col-xs-12 col-sm-8"><input class="form-control datetimepicker" data-date-format="YYYY-MM-DD HH:mm:ss" name="row[publish_at_text]" value="{$row.publish_at_text|htmlentities}" placeholder="留空则发布时立即生效"></div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" name="row[weigh]" value="{$row.weigh|htmlentities}">
+    </div>
+
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-primary btn-embossed disabled"><i class="fa fa-check"></i> {:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed"><i class="fa fa-undo"></i> {:__('Reset')}</button>
+        </div>
+    </div>
+</form>
+
+<style>
+.app-release-form { padding: 4px 10px 16px; }
+.release-section { padding: 18px 0 8px; border-bottom: 1px solid #edf0f5; }
+.release-section:last-of-type { border-bottom: 0; }
+.release-section-title { margin: 0 0 18px 15px; color: #263247; font-size: 15px; font-weight: 700; }
+.release-section-title i { width: 20px; color: #5a7ef6; }
+.release-locale-tabs { margin: 0 15px 18px; }
+.release-locale-content { min-height: 190px; }
+.app-release-form .help-block { margin-bottom: 0; color: #8993a5; }
+.app-release-form textarea { resize: vertical; }
+.release-publish-section { padding-bottom: 16px; }
+</style>
