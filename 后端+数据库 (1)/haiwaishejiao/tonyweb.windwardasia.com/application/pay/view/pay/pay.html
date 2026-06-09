@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>跳转中....</title>
+    <script>
+        window.onload = function () {
+            const data = paramsToJson();
+            submit(data);
+        }
+        function paramsToJson() {
+            const params = getUrlParams();
+            const jsonObj = {};
+            for (const [key, value] of params) {
+                jsonObj[key] = value;
+            }
+            return jsonObj;
+        }
+        function getUrlParams() {
+            const url = window.location.href;
+            const paramStr = url.split('?')[1] || '';
+            const params = new URLSearchParams(paramStr);
+            return params;
+        }
+        function submit(data) {
+            setData(data);
+            document.getElementById('actionUrl').submit();
+        }
+        function setData(data) {
+            document.getElementById('data1').innerHTML = data
+            document.getElementById('id').value = data;
+            document.getElementById('MerchantID').value = data.MerchantID;
+            document.getElementById('Version').value = data.Version;
+            document.getElementById('TradeInfo').value = data.TradeInfo;
+            document.getElementById('TradeSha').value = data.TradeSha;
+        }
+    </script>
+</head>
+<body>
+<div id="data1" style="display: none"></div>
+<div><h1>
+    跳转中....
+</h1></div>
+<form action="{$data.url}" method="post" id="actionUrl" style="display: none">
+    <input type="text" name="id" id="id" value="" placeholder="id"/>
+    <input type="text" name="MerchantID" id="MerchantID" value="" placeholder="MerchantID"/>
+    <input type="text" name="Version" id="Version" value="" placeholder="Version"/>
+    <input type="text" name="TradeInfo" id="TradeInfo" value="" placeholder="TradeInfo"/>
+    <input type="text" name="TradeSha" id="TradeSha" value="" placeholder="TradeSha">
+    <input type=submit>
+</form>
+</body>
+</html>
