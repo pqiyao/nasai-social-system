@@ -1,0 +1,44 @@
+{
+  "bsonType": "object",
+  "required": ["_id", "status", "revision", "attempts", "lease_until", "expires_at", "created_at", "updated_at"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "description": "Push request_id and the atomic unique idempotency key",
+      "bsonType": "string"
+    },
+    "status": {
+      "bsonType": "string",
+      "enum": ["processing", "sent", "failed"]
+    },
+    "revision": {
+      "bsonType": "int"
+    },
+    "attempts": {
+      "bsonType": "int"
+    },
+    "lease_until": {
+      "bsonType": "long"
+    },
+    "expires_at": {
+      "bsonType": "long"
+    },
+    "created_at": {
+      "bsonType": "long"
+    },
+    "updated_at": {
+      "bsonType": "long"
+    },
+    "last_error": {
+      "bsonType": "string"
+    },
+    "response": {
+      "bsonType": "object"
+    }
+  }
+}
