@@ -1501,7 +1501,7 @@ class IndexController extends AbstractController
             $registerPhotoMinCount = $this->getRegisterPhotoMinCount();
             $currentUser = $isPendingRegister ? null : Db::table('user')->where('id', $user_id)->select(['need_edit'])->first();
             $isCompletingProfile = (string)$inputs['need_edit'] === '1'
-                && ($isPendingRegister || $currentUser === null || (string)$currentUser->need_edit === '0');
+                && ($isPendingRegister || $currentUser === null || (string)($currentUser['need_edit'] ?? '0') === '0');
 
             if ($isCompletingProfile && count($avatarList) < $registerPhotoMinCount) {
                 return error('请至少上传' . $registerPhotoMinCount . '张照片', (object)[]);
