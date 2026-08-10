@@ -1,0 +1,28 @@
+@font-face {
+  font-family: 'iconfont'; /* Project id 4200296 */
+
+  src: url('../fonts/iconfont.woff2') format('woff2'),
+  url('../fonts/iconfont.woff') format('woff'),
+  url('../fonts/iconfont.ttf') format('truetype');
+}
+
+.iconfont {
+  font-family: 'iconfont' !important;
+  font-size: 16px;
+  font-style: normal;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-guanbi:before {
+  content: '\e639';
+}
+
+.icon-pingguo:before {
+  content: '\e60b';
+}
+
+.icon-anzhuo:before {
+  content: '\e63d';
+}

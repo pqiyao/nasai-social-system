@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>跳转中....</title>
+    <script language="javascript">
+        function submit(data) {
+            setData(data);
+            document.getElementById('actionUrl').submit();
+        }
+        function setData(data){
+            document.getElementById('MerchantID_').value = data.MerchantID_;
+            document.getElementById('PostData_').value = data.PostData_;
+        }
+    </script>
+</head>
+<body>
+<form action="{$data.url}" method="post" id="actionUrl">
+    <input type="text" name="MerchantID_" id="MerchantID_" value=""/>
+    <input type="text" name="PostData_" id="PostData_" value=""/>
+    <input type=submit>
+</form>
+</body>
+</html>

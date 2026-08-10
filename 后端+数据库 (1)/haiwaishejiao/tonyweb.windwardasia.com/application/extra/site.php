@@ -1,0 +1,252 @@
+<?php
+
+return array (
+  'name' => 'twyue',
+  'beian' => '',
+  'cdnurl' => '',
+  'version' => '1.0.21',
+  'timezone' => 'Asia/Shanghai',
+  'forbiddenip' => '',
+  'languages' => 
+  array (
+    'backend' => 'zh-cn',
+    'frontend' => 'zh-cn',
+  ),
+  'fixedpage' => 'twyue',
+  'categorytype' => 
+  array (
+    'default' => '默认',
+    'page' => '单页',
+    'article' => '文章',
+    'test' => 'Test',
+  ),
+  'configgroup' => 
+  array (
+    'basic' => '基础配置',
+    'email' => '邮件配置',
+    'dictionary' => '字典配置',
+    'report' => '举报类型',
+    'recharge_master' => '资金配置',
+    'customer_service' => '客服设置',
+    'dynamic' => '动态设置',
+    'user' => '会员配置',
+    'thirdparty' => '第三方服务',
+    'crypto_payment' => '虚拟币收款',
+  ),
+  'mail_type' => '1',
+  'mail_smtp_host' => '',
+  'mail_smtp_port' => '465',
+  'mail_smtp_user' => '',
+  'mail_smtp_pass' => '',
+  'mail_verify_type' => '2',
+  'mail_from' => '',
+  'attachmentcategory' => 
+  array (
+    'category1' => '分类一',
+    'category2' => '分类二',
+    'custom' => '自定义',
+  ),
+  'photo_money' => 
+  array (
+    1 => '10',
+    2 => '15',
+    3 => '20',
+    4 => '25',
+    5 => '30',
+  ),
+  'unlock_chat_money' => '2',
+  'unlock_weixin_money' => '2',
+  'unlock_chat_num' => '1000',
+  'unlock_weixin_num' => '3',
+  'unlock_chatup_pub' => '1',
+  'unlock_chatup_girl' => '52',
+  'unlock_chatup_vip' => '5',
+  'fire_leng' => '0',
+  'vip_fire_leng' => '30',
+  'report_type' => 
+  array (
+    1 => '策反',
+    2 => '涉黄',
+    3 => '毒品',
+    4 => '暗示',
+    5 => '擦边',
+  ),
+  'audio_money' => '2',
+  'video_money' => '6',
+  'money_rate' => '1',
+  'y_parent_rate' => '1',
+  'x_parent_money' => '0',
+  'invite_images' => 
+  array (
+    0 => '/uploads/20230918/Fk-wZZeSzqr1cmZso8a7z6VnTTpK.png',
+    1 => '/uploads/20230918/Fkx8d1mY5CFXsCvRliM-ecO0TBhS.png',
+  ),
+  'min_recharge_money' => '10',
+  'max_recharge_times' => '3',
+  'open_image' => '/uploads/20230919/Fjlp7dlws-p9m8sZ3WPCcoW_YLtw.jpg',
+  'live_weixin_img' => '/uploads/20230815/FqiLwwEb9BLjtwpfjnd73hPktaZm.png',
+  'living_organism_score' => '40',
+  'txy_max_times' => '10',
+  'bg_home_image' => '/uploads/20230815/Fr2iunzIPV2CN5uxUqf-Ae1gDBM6.png',
+  'new_user_leng' => '30',
+  'unlock_chat_num_girl' => '0',
+  'unlock_weixin_num_girl' => '0',
+  'unlock_weixin_num_x' => '5',
+  'unlock_chat_num_x' => '100',
+  'unlock_chatup_x' => '100',
+  'wait_forever_del' => '7',
+  'seo_keywords' => '',
+  'seo_description' => 'twyue',
+  'wait_pay_leng' => '60',
+  'customer_service' => '123456789',
+  'ios_bundle_id' => 'com.jkkj.ChuanLiao',
+  'x_parent_timeleng' => '0',
+  'son_unlock_rate_weixin' => '0',
+  'son_unlock_rate_chatup' => '0',
+  'ios_version' => '1.0.0',
+  'ios_download_url' => 'https://appgallery.huawei.com/app/C109231463?sharePrepath=ag&locale=zh_CN&source=appshare&subsource=C109231463&shareTo=pengyou&shareFrom=appmarket&shareIds=3be0ef66b56b46c9a36e3f46686a80e8_2&callType=SHARE',
+  'and_version' => '1.0.1',
+  'and_download_url' => 'https://appgallery.huawei.com/app/C109231463?sharePrepath=ag&locale=zh_CN&source=appshare&subsource=C109231463&shareTo=pengyou&shareFrom=appmarket&shareIds=3be0ef66b56b46c9a36e3f46686a80e8_2&callType=SHARE',
+  'send_vip_leng' => '0',
+  'pu_parent_rate' => '1',
+  'global_dynamic_great' => '1',
+  'global_dynamic_cmt' => '1',
+  'cmt_blurred_vision' => '0',
+  'times_debutante' => '3',
+  'recharge_date' => 
+  array (
+    0 => '1',
+    1 => '2',
+    2 => '3',
+    3 => '4',
+    4 => '5',
+    5 => '6',
+    6 => '7',
+    7 => '8',
+    8 => '9',
+    9 => '10',
+    10 => '11',
+    11 => '12',
+    12 => '13',
+    13 => '14',
+    14 => '15',
+    15 => '16',
+    16 => '17',
+    17 => '18',
+    18 => '19',
+    19 => '20',
+    20 => '21',
+    21 => '22',
+    22 => '23',
+    23 => '24',
+    24 => '25',
+    25 => '26',
+    26 => '27',
+    27 => '28',
+    28 => '29',
+    29 => '30',
+    30 => '31',
+  ),
+  'recharge_partner_level' => '6,3,4,5,1,2',
+  'set_customer_service' => '65380',
+  'settle_in_url' => '',
+  'need_invite_code' => '0',
+  'female_face_auth_enabled' => '1',
+  'male_face_auth_enabled' => '0',
+  'register_photo_min_count' => '3',
+  'chat_announ' => '各位朋友，聊天须谨慎，沟通须文明。切勿向任何人转账，谨防诈骗！',
+  'customer_service_url' => '',
+  'dynamic_great_start_num' => '1300',
+  'dynamic_great_end_num' => '3000',
+  'dynamic_great_start_time' => '00:00:00',
+  'dynamic_great_end_time' => '23:59:59',
+  'dynamic_cmt_start_num' => '150',
+  'dynamic_cmt_end_num' => '500',
+  'dynamic_cmt_start_time' => '00:00:00',
+  'dynamic_cmt_end_time' => '23:59:59',
+  'ios_is_process' => '0',
+  'ls_switch' => '1',
+  'pair_limit_voice_y' => '3',
+  'pair_limit_voice_vip' => '3',
+  'pair_limit_voice_girl' => '3',
+  'pair_limit_live_y' => '3',
+  'pair_limit_live_vip' => '3',
+  'pair_limit_live_girl' => '3',
+  'pair_limit_voice_x' => '3',
+  'pair_limit_live_x' => '3',
+  'register_avatar_examples_x' => 
+  array (
+    0 => '/uploads/20240122/Fg4D_3qx6xHEVkYSZar1Srt3eCGE.jpg',
+    1 => '/uploads/20240122/FobRxt0lha1BvWyuUGO_X1TsJ87Q.png',
+    2 => '/uploads/20240122/FkyTCwHqerr0U9v_FRpfMhBgfezI.png',
+    3 => '/uploads/20240122/FnziYYWlaD2uF4ZvYxlHKKsb48CV.jpg',
+    4 => '/uploads/20240122/FqRMPX3-AOiw2Ou8bX-drwvIlEDp.jpg',
+    5 => '/uploads/20240122/FqRMPX3-AOiw2Ou8bX-drwvIlEDp.jpg',
+    6 => '/uploads/20240122/FhMI7x1T5hFu0X5je12QJUR5jw_F.jpg',
+    7 => '/uploads/20240122/FsHNl5pDKPUzT1tDmFElCkviQ-eT.jpg',
+    8 => '/uploads/20240122/Foj5VsX_J1QtmeH0gcD24kFHNj29.png',
+    9 => '/uploads/20240122/FuWM9WuKV1KWiwz-cHpzYeo7FiYQ.jpg',
+    10 => '/uploads/20240122/FgA4WrxpjEWVAET8xU2yRcEXsX5A.png',
+    11 => '/uploads/20240122/Fl3lAjdwwqc3v4sNL949DyV_XxrP.jpg',
+  ),
+  'register_avatar_examples_y' => 
+  array (
+    0 => '/uploads/20240122/FqROwYisAJGTSdlrlrBPXX9FGbUs.jpg',
+    1 => '/uploads/20240122/FuA9R8kQMMfjN5FjgSJoOes13Iex.jpg',
+    2 => '/uploads/20240122/FkVRd0t_7jYOxz-dKHdcHYGc6QYZ.jpg',
+    3 => '/uploads/20240122/FjwRlXGEs8x9E89Y4ZLVYu4bWMVT.jpg',
+    4 => '/uploads/20240122/Fv5IaJLgZnjTd337iCxiF_EZPNdj.jpg',
+    5 => '/uploads/20240122/Fn5NlpntOOs4tgQLHph34tqRjq6G.jpg',
+    6 => '/uploads/20240122/FvIbHi3UmPJV5Mr8VMMliAP5mzS8.jpg',
+    7 => '/uploads/20240122/FlDki8nrYUFWjaFvKzlucqFnIhe2.jpg',
+    8 => '/uploads/20240122/Fp-0d3NBoh1b8NBr8wd5MxHvJnAR.jpg',
+    9 => '/uploads/20240122/FvHM1MSwK5jfl7_C-zL7V-d2Y0jP.jpg',
+    10 => '/uploads/20240122/Fgs1xtMEWQKYnjwFIFOx1RWW2fir.jpg',
+    11 => '/uploads/20240122/FgbdJkM10gZynl-g1mqj1rN3yA27.png',
+    12 => '/uploads/20240122/FojCaN6K1SHCV3Q4yd3ba8uj85r_.jpg',
+    13 => '/uploads/20240122/FkZHzEl28vQ52ZFmTPNU1e2GAqYR.jpg',
+    14 => '/uploads/20240122/Fvrrk4fkkRXwQAB5Hl9n8l_DcHTA.png',
+  ),
+  'pair_voice_price' => '3',
+  'pair_live_price' => '12',
+  'register_send_money' => '0',
+  'invite_success_award' => '0',
+  'invited_success_award' => '0',
+  'register_send_diamond' => '0',
+  'invite_success_vip' => '1',
+  'invite_word' => '邀请奖励相关说明
+
+1、被邀用户注册认证后的消费您将获得对应返佣奖励。备注:同一设备、ip等情况视作同一人。一经发现异常邀请行为，平台将扣除相应奖励，情节严重者将被封号！
+
+2、被邀请的用户在注册以后每次购买或续费vip时，你将得到支付额的对应佣金！
+
+3、被邀请的用户，每次解锁微信及解锁聊天你将获得解锁金额的对应佣金！
+
+
+其他说明
+
+恶意邀请大量无效用户，平台将视情况做出包括不限于扣除奖励，邀请奖励，封禁账号的处罚！
+
+邀请新人越多，奖励越多！！！',
+  'ko_invite_word' => '보상 초대 안내
+
+1. 초대된 사용자가 등록하고 인증하면 해당 리베이트 보상을 받게 됩니다. 참고: 동일한 장치, IP 등은 동일한 사람으로 간주됩니다. 비정상적인 초대 행동이 발견되면 플랫폼은 해당 보상을 차감하고 상황이 심각할 경우 계정이 차단됩니다!
+
+2. 초대된 사용자가 등록 후 VIP를 구매하거나 갱신할 때마다 해당 결제 금액의 커미션을 받게 됩니다!
+
+3. 초대된 사용자의 경우 WeChat을 잠금 해제하고 채팅을 잠금 해제할 때마다 잠금 해제된 금액에 해당하는 커미션을 받게 됩니다!
+
+다른 메모
+
+악의적으로 많은 수의 유효하지 않은 사용자를 초대하는 경우 플랫폼은 상황에 따라 보상 공제, 보상 초대 및 계정 차단을 포함하되 이에 국한되지 않는 처벌을 내립니다!
+
+신규 사용자를 많이 초대할수록 더 많은 보상을 받을 수 있습니다!!',
+  'score_unlock_day' => '7',
+  'chat_announ_en' => 'Dear friends, we need to be cautious when chatting and civilized when communicating. Do not transfer money to anyone, beware of fraud!',
+  'chat_announ_ko' => '친구 여러분, 채팅은 신중해야 하고, 소통은 문명해야 합니다.절대 누구에게도 이체하지 말고 사기를 조심하세요!',
+  'chat_announ_ja' => '友人の皆さん、会話には慎重で、コミュニケーションには文明が必要です。誰にも振替しないで、詐欺に注意してください。',
+  'chat_announ_hk' => '聊天須謹慎，溝通須文明。請遵守文明交友公約',
+  'chat_announ_de' => '聊天須謹慎，溝通須文明。請遵守文明交友公約',
+  'chat_announ_fr' => '聊天須謹慎，溝通須文明。請遵守文明交友公約',
+  'default_avatar' => '/uploads/20250901/a5a0e8f0dca5c43f63b6ea8687cab86f.jpg',
+);

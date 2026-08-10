@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success</title>
+    <style lang="css">
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        svg {
+            margin: 10vh 0 10px;
+        }
+
+        h2 {
+            color: #00b894;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 14px;
+            margin-bottom: 40px;
+            color: #666;
+        }
+
+        button {
+            max-width: 200px;
+            color: #0984e3;
+            text-decoration: none;
+            border: 0;
+            width: 50%;
+            margin: 0 auto;
+            height: 40px;
+            border-radius: 999px;
+            background-color: #fff;
+        }
+
+        .button {
+            display: inline-block;
+            height: 40px;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 40px;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .button:active {
+            background-color: #2980b9;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .button-kefu {
+            display: none;
+            margin-top: 16px;
+            background: linear-gradient(135deg, #b2711d 0%, #d4a574 100%);
+        }
+
+        #kefu-hint {
+            display: none;
+            font-size: 13px;
+            color: #8a6a3a;
+            margin: 16px 20px 0;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+<svg t="1695264829281" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
+     p-id="7636" width="80" height="80">
+    <path
+            d="M482.700701 1023.987293a457.974581 457.974581 0 0 1-179.989525-36.604903 469.719734 469.719734 0 0 1-247.511815-246.746899 456.925907 456.925907 0 0 1 0-358.905701 469.719734 469.719734 0 0 1 247.511815-246.746899 460.775159 460.775159 0 0 1 359.97905 0 469.732071 469.732071 0 0 1 247.511814 246.746899 456.901232 456.901232 0 0 1 0 358.905701 469.732071 469.732071 0 0 1-247.511814 246.746899 457.986919 457.986919 0 0 1-179.989525 36.604903zM302.464429 523.251474a35.605577 35.605577 0 0 0-25.168184 9.215996 42.637864 42.637864 0 0 0 0 53.247981l143.779418 143.409298a29.436905 29.436905 0 0 0 24.67469 12.337344 37.073722 37.073722 0 0 0 32.866687-16.383994l217.704788-290.914593a33.22447 33.22447 0 0 0 6.847227-25.057148 36.888661 36.888661 0 0 0-15.063898-24.094835 34.347168 34.347168 0 0 0-20.603366-7.143322 36.210107 36.210107 0 0 0-28.696665 15.33532l-193.079448 253.951908-115.021067-114.737308a48.041621 48.041621 0 0 0-28.240182-9.166647zM895.434238 246.796248a25.020136 25.020136 0 0 1-22.453967-21.528667v-8.142647a18.888475 18.888475 0 0 1 1.34477-15.446356 29.128471 29.128471 0 0 1 19.196909-13.225634l82.166717-16.383994a30.966736 30.966736 0 0 1 28.746014 20.479992v8.191997a18.888475 18.888475 0 0 1-1.332433 15.434019 29.140809 29.140809 0 0 1-19.196909 13.237971l-82.166717 16.383994a19.961824 19.961824 0 0 1-6.304384 0.999325z m-38.887311-76.824647a23.255895 23.255895 0 0 1-16.433343-6.168672l-4.108336-4.095999a24.85975 24.85975 0 0 1 0-32.767988l57.516702-61.439978a25.04481 25.04481 0 0 1 32.866687 0l4.108336 4.095999a23.107847 23.107847 0 0 1 6.168672 16.383994 23.107847 23.107847 0 0 1-6.168672 16.383994l-57.516702 61.464652a23.255895 23.255895 0 0 1-16.433344 6.156336zM766.138863 131.071953h-8.216671a26.278545 26.278545 0 0 1-24.67469-24.575991v-81.919971a26.278545 26.278545 0 0 1 24.67469-24.575991h8.216671a26.278545 26.278545 0 0 1 24.67469 24.575991v81.919971a26.278545 26.278545 0 0 1-24.67469 24.575991z"
+            fill="#00D986" p-id="7637"></path>
+</svg>
+<h2>Success!</h2>
+<p id="kefu-hint">支付未到账、虚拟币转账或需人工核账，请联系客服。</p>
+<button class="button" onclick="onRechargeSuccessClick()">Ok</button>
+<button id="kefu-btn" type="button" class="button button-kefu" onclick="openPayResultKefu()">联系客服</button>
+
+</body>
+<script src="https://js.cdn.aliyun.dcloud.net.cn/dev/uni-app/uni.webview.1.5.4.js"></script>
+<script src="./pay-result-kefu.js"></script>
+<script>
+  function notifyUniAppPayResult(action) {
+    try {
+      if (typeof uni !== 'undefined' && uni.postMessage) {
+        uni.postMessage({ data: { action: action } });
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function onRechargeSuccessClick(url) {
+    if (notifyUniAppPayResult('pay_success')) {
+      return;
+    }
+    const userAgent = navigator.userAgent.toLowerCase();
+    const isAndroid = /android|linux/.test(userAgent);
+    const isIOS = /iphone|ipad|ipod/.test(userAgent);
+    const isInApp = window.native || window.webkit?.messageHandlers;
+    const defaultUrl = "/";
+
+    try {
+        if (isAndroid && isInApp) {
+            native.onRechargeSuccessClick("支付成功");
+        } else if (isIOS && isInApp) {
+            window.webkit.messageHandlers.onRechargeSuccessClick.postMessage(url);
+        } else {
+            location.href = url || defaultUrl;
+        }
+    } catch (error) {
+        console.error("支付成功回调处理失败:", error);
+        location.href = defaultUrl;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    notifyUniAppPayResult('pay_success');
+  });
+</script>
+
+</html>

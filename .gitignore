@@ -1,0 +1,41 @@
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local environment and secrets
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+!**/.env.production.example
+**/certs/
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+
+# JavaScript dependencies and UniApp outputs
+**/node_modules/
+/前端h5/h5/unpackage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# PHP dependencies and runtime data
+/后端+数据库 (1)/haiwaishejiao/*/vendor/
+/后端+数据库 (1)/haiwaishejiao/*/runtime/
+composer.phar
+
+# Generic generated files
+*.log
+*.tmp
+*.temp
+*.cache
+coverage/
+.phpunit.result.cache

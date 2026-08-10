@@ -1,0 +1,74 @@
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Type')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="radio">
+            {foreach name="typeList" item="vo"}
+            <label for="row[type]-{$key}"><input id="row[type]-{$key}" name="row[type]" type="radio" value="{$key}" {in name="key" value="$row.type"}checked{/in} /> {$vo}</label> 
+            {/foreach}
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('名称（简体）')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-code" class="form-control" name="row[code]" type="text" value="{$row.code|htmlentities}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('名称（韩文）')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-ko_code" class="form-control" name="row[ko_code]" type="text" value="{$row.ko_code|htmlentities}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('名称（日文）')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-ja_code" class="form-control" name="row[ja_code]" type="text" value="{$row.ja_code|htmlentities}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('名称（英文）')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-en_code" class="form-control" name="row[en_code]" type="text" value="{$row.en_code|htmlentities}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('名称（繁体）')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-hk_code" class="form-control" name="row[hk_code]" type="text" value="{$row.hk_code|htmlentities}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('名称（德文）')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-de_code" class="form-control" name="row[de_code]" type="text" value="{$row.de_code|htmlentities}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('名称（法文）')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-fr_code" class="form-control" name="row[fr_code]" type="text" value="{$row.fr_code|htmlentities}">
+        </div>
+    </div>
+    <!--<div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Color')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-color" class="form-control" name="row[color]" type="text" value="{$row.color|htmlentities}">
+        </div>
+    </div>-->
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Weigh')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-weigh" class="form-control" name="row[weigh]" type="number" value="{$row.weigh|htmlentities}">
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-primary btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,91 @@
+<style>
+    .promo-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; }
+    .promo-toolbar h2 { margin:0; font-size:20px; font-weight:600; }
+    .promo-periods .btn.active { background:#f62a7e; border-color:#f62a7e; color:#fff; }
+    .promo-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+    .promo-metric { min-height:118px; padding:18px; border:1px solid #e6e6e6; border-radius:6px; background:#fff; }
+    .promo-metric span { display:block; color:#777; font-size:12px; }
+    .promo-metric strong { display:block; margin-top:12px; color:#151515; font-size:30px; line-height:1; }
+    .promo-metric small { display:block; margin-top:9px; color:#999; }
+    .promo-metric.highlight { border-color:#f62a7e; background:#fff5f9; }
+    .promo-chart-grid { display:grid; grid-template-columns:1.6fr 1fr; gap:12px; margin-bottom:16px; }
+    .promo-panel { padding:18px; border:1px solid #e6e6e6; border-radius:6px; background:#fff; }
+    .promo-panel h3 { margin:0 0 16px; font-size:15px; }
+    .promo-chart { width:100%; height:330px; }
+    .promo-table th { color:#777; font-size:12px; font-weight:500; }
+    .promo-empty { padding:48px 20px; color:#888; text-align:center; }
+    @media (max-width:991px) { .promo-metrics{grid-template-columns:repeat(2,1fr)} .promo-chart-grid{grid-template-columns:1fr} }
+    @media (max-width:560px) { .promo-toolbar{align-items:flex-start;flex-direction:column} .promo-metrics{grid-template-columns:1fr} }
+</style>
+
+<div class="panel panel-default panel-intro">
+    {:build_heading(null, false)}
+    <div class="panel-body">
+        <div class="promo-toolbar">
+            <div>
+                <h2>官网推广统计</h2>
+                <p class="text-muted" style="margin:5px 0 0;">访问、Android 下载、H5 打开及渠道转化</p>
+            </div>
+            <div class="btn-group promo-periods">
+                <a class="btn btn-default {if condition='$days eq 7'}active{/if}" href="?days=7">7天</a>
+                <a class="btn btn-default {if condition='$days eq 30'}active{/if}" href="?days=30">30天</a>
+                <a class="btn btn-default {if condition='$days eq 90'}active{/if}" href="?days=90">90天</a>
+            </div>
+        </div>
+
+        {if condition="!$ready"}
+        <div class="alert alert-warning"><i class="fa fa-exclamation-triangle"></i> {$errorMessage|htmlentities}</div>
+        {/if}
+
+        <div class="promo-metrics">
+            <div class="promo-metric"><span>累计官网访问</span><strong>{:number_format($summary['total_page_views'])}</strong><small>PV / 页面加载</small></div>
+            <div class="promo-metric highlight"><span>累计 Android 下载请求</span><strong>{:number_format($summary['total_downloads'])}</strong><small>今日 {$summary.today_downloads} · 昨日 {$summary.yesterday_downloads}</small></div>
+            <div class="promo-metric"><span>累计打开 H5</span><strong>{:number_format($summary['total_h5_opens'])}</strong><small>所有官网入口</small></div>
+            <div class="promo-metric"><span>独立访客 / 下载转化率</span><strong>{:number_format($summary['unique_visitors'])}</strong><small>{$summary.download_rate}% 下载请求率</small></div>
+        </div>
+
+        <div class="promo-chart-grid">
+            <section class="promo-panel">
+                <h3>最近 {$days} 天趋势</h3>
+                <div id="promo-trend-chart" class="promo-chart"></div>
+            </section>
+            <section class="promo-panel">
+                <h3>渠道效果</h3>
+                <div id="promo-channel-chart" class="promo-chart"></div>
+            </section>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <section class="promo-panel">
+                    <h3>下载入口表现</h3>
+                    <div class="table-responsive">
+                        <table class="table table-hover promo-table">
+                            <thead><tr><th>入口位置</th><th>下载请求</th><th>独立访客</th></tr></thead>
+                            <tbody>
+                            {volist name="positions" id="item" empty="<tr><td colspan='3' class='promo-empty'>暂无下载数据</td></tr>"}
+                            <tr><td>{$item.position|htmlentities}</td><td>{$item.downloads}</td><td>{$item.visitors}</td></tr>
+                            {/volist}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+            <div class="col-md-6">
+                <section class="promo-panel">
+                    <h3>最近下载请求</h3>
+                    <div class="table-responsive">
+                        <table class="table table-hover promo-table">
+                            <thead><tr><th>时间</th><th>渠道</th><th>入口</th><th>版本</th></tr></thead>
+                            <tbody>
+                            {volist name="recent" id="item" empty="<tr><td colspan='4' class='promo-empty'>暂无下载数据</td></tr>"}
+                            <tr><td>{$item.created_at|htmlentities}</td><td>{$item.channel|htmlentities}</td><td>{$item.position|htmlentities}</td><td>{$item.app_version|htmlentities}</td></tr>
+                            {/volist}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
