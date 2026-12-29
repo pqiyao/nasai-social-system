@@ -1,0 +1,227 @@
+name: ucooo-prod-docker
+
+x-default-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "20m"
+    max-file: "5"
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-fastadmin}
+      MYSQL_USER: ${MYSQL_USER:-ucooo}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+      - --event-scheduler=ON
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./packages/haiwaishejiao.sql:/docker-entrypoint-initdb.d/01-haiwaishejiao.sql:ro
+      - ./self_hosted_im.sql:/docker-entrypoint-initdb.d/02-self_hosted_im.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 40
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  nsqd:
+    image: nsqio/nsq:v1.2.1
+    restart: unless-stopped
+    logging: *default-logging
+    command: /nsqd --broadcast-address=nsqd --data-path=/data
+    volumes:
+      - nsq_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:4151/ping | grep -q OK"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  admin-php:
+    build:
+      context: ./docker/admin
+      dockerfile: Dockerfile
+      args:
+        APT_MIRROR: ${APT_MIRROR:-}
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_DB: "${ADMIN_REDIS_DB:-0}"
+      REDIS_AUTH: "${ADMIN_REDIS_AUTH:-}"
+      CRON_INTERNAL_KEY: "${CRON_INTERNAL_KEY:-}"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./runtime/admin:/var/www/html
+      - ./runtime/admin/runtime:/var/www/html/runtime
+      - ${UPLOADS_DIR:-/data/ucooo/uploads}:/var/www/html/public/uploads
+    expose:
+      - "9000"
+
+  admin-web:
+    image: nginx:1.25-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    depends_on:
+      - admin-php
+    ports:
+      - "127.0.0.1:18081:80"
+    volumes:
+      - ./runtime/admin:/var/www/html:ro
+      - ${UPLOADS_DIR:-/data/ucooo/uploads}:/var/www/html/public/uploads:ro
+      - ./docker/admin/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+  chat-attachment-cleanup:
+    build:
+      context: ./docker/admin
+      dockerfile: Dockerfile
+      args:
+        APT_MIRROR: ${APT_MIRROR:-}
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_DB: "${ADMIN_REDIS_DB:-0}"
+      REDIS_AUTH: "${ADMIN_REDIS_AUTH:-}"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./runtime/admin:/var/www/html
+      - ./runtime/admin/runtime:/var/www/html/runtime
+      - ${UPLOADS_DIR:-/data/ucooo/uploads}:/var/www/html/public/uploads
+    command: ["/bin/sh", "-c", "date +%s > /tmp/chat-attachment-cleanup.heartbeat; while true; do if php think chat:attachment-cleanup --hours 24 --limit 200 --execute; then date +%s > /tmp/chat-attachment-cleanup.heartbeat; fi; sleep 86400; done"]
+    healthcheck:
+      test: ["CMD-SHELL", "now=$$(date +%s); last=$$(cat /tmp/chat-attachment-cleanup.heartbeat); test $$((now-last)) -le 90000"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    restart: unless-stopped
+    logging: *default-logging
+    env_file:
+      - ./docker/env/backend.env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nsqd:
+        condition: service_healthy
+    volumes:
+      - ./runtime/backend/runtime/logs:/opt/www/runtime/logs
+      - ${UPLOADS_DIR:-/data/ucooo/uploads}:/opt/www/public/uploads
+    expose:
+      - "9510"
+    healthcheck:
+      test: ["CMD", "php", "-r", "$$body=@file_get_contents('http://127.0.0.1:9510/health/ready');exit(is_string($$body)&&strpos($$body,'\"ok\":true')!==false?0:1);"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  payment-outbox:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    restart: unless-stopped
+    logging: *default-logging
+    env_file:
+      - ./docker/env/backend.env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      nsqd:
+        condition: service_healthy
+    command: ["/bin/sh", "-ec", "date +%s > /tmp/payment-outbox.heartbeat; while true; do php bin/hyperf.php payment:outbox; date +%s > /tmp/payment-outbox.heartbeat; sleep 30; done"]
+    healthcheck:
+      test: ["CMD-SHELL", "now=$$(date +%s); last=$$(cat /tmp/payment-outbox.heartbeat); test $$((now-last)) -le 120"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  chat-outbox:
+    build:
+      context: .
+      dockerfile: docker/backend/Dockerfile
+    restart: unless-stopped
+    logging: *default-logging
+    env_file:
+      - ./docker/env/backend.env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["/bin/sh", "-ec", "date +%s > /tmp/chat-outbox.heartbeat; while true; do php bin/hyperf.php chat:outbox; date +%s > /tmp/chat-outbox.heartbeat; sleep 2; done"]
+    healthcheck:
+      test: ["CMD-SHELL", "now=$$(date +%s); last=$$(cat /tmp/chat-outbox.heartbeat); test $$((now-last)) -le 30"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  web:
+    image: nginx:1.25-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18080:80"
+    volumes:
+      - ./runtime/frontend:/usr/share/nginx/html:ro
+      - ${UPLOADS_DIR:-/data/ucooo/uploads}:/usr/share/nginx/html/uploads:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+  official-site:
+    image: nginx:1.25-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18082:80"
+    volumes:
+      - ./runtime/official-site:/usr/share/nginx/html:ro
+      - ./docker/official-site/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  mysql_data:
+  redis_data:
+  nsq_data:
