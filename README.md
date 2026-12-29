@@ -1,13 +1,17 @@
-# UCOOO · 多语言海外社交系统（全栈开源）
+<div align="center">
+  <img src="./docs/images/logo.png" width="96" alt="UCOOO Logo">
+  <h1>UCOOO</h1>
+  <p>面向海外场景的多语言社交系统 · 完整全栈开源</p>
 
-<p>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-f56c6c" alt="License"></a>
-  <a href="https://ucooo.tech/"><img src="https://img.shields.io/badge/online%20demo-ucooo.tech-4f7df3" alt="Online Demo"></a>
-</p>
+  [![Online Demo](https://img.shields.io/badge/online%20demo-ucooo.tech-4f7df3)](https://ucooo.tech/)
+  [![uni-app](https://img.shields.io/badge/client-uni--app-2b9939)](https://uniapp.dcloud.net.cn/)
+  [![Hyperf](https://img.shields.io/badge/backend-Hyperf%203-8892bf)](https://hyperf.wiki/)
+  [![License](https://img.shields.io/badge/license-Apache--2.0-f56c6c)](./LICENSE)
+</div>
 
-UCOOO（纳赛祥海外社交）是一套面向海外场景的多语言社交 / 交友应用**完整全栈源码**，包含 uni-app 用户端（H5 / Android / iOS）、Hyperf 主后端、FastAdmin 运营后台、官网、MySQL 数据库脚本与 Docker 部署配置。
+UCOOO（纳赛祥海外社交）是一套面向海外场景的**多语言社交 / 交友应用完整全栈源码**，包含 uni-app 用户端（H5 / Android / iOS）、Hyperf 3 主后端、FastAdmin 运营后台、官网、MySQL 数据库脚本与 Docker 部署配置。
 
-> 本仓库为完整系统源码仓库；纯前端用户端仓库单独维护在 [pqiyao/ucooo-client](https://github.com/pqiyao/ucooo-client)，内容与 `前端h5/h5` 对应。
+> 原用户端独立仓库 `pqiyao/ucooo-client` 已归档，其全部提交历史与 README 配图已合并进本仓库，后续统一在本仓库更新。
 
 ## 在线体验
 
@@ -29,6 +33,28 @@ UCOOO（纳赛祥海外社交）是一套面向海外场景的多语言社交 / 
 | 运营后台 | 会员 / 动态 / 相册审核 / 资金 / 礼物 / 权限 / 配置 / 官网推广统计 / App 版本发布 |
 | 客户端能力 | App 更新、uniPush 消息推送、WebSocket 实时连接、H5 与 App 适配 |
 | 国际化 | 简体中文、繁体中文、英语、日语、韩语、法语、德语 |
+
+## 后台管理端展示
+
+### 官网推广统计
+
+![后台官网推广统计](./docs/images/admin-promotion-stats.png)
+
+### 会员管理
+
+![后台会员管理](./docs/images/admin-member-management.png)
+
+### App 版本发布配置
+
+![后台 App 版本发布配置](./docs/images/admin-app-version-dialog.png)
+
+### 相册内容审核
+
+![后台相册内容审核](./docs/images/admin-album-list.png)
+
+### 多语言与会员配置
+
+![后台多语言与会员配置](./docs/images/admin-language-config.png)
 
 ## 技术架构
 
@@ -78,6 +104,7 @@ Hyperf / FastAdmin
 |       `-- tonyweb.windwardasia.com/  # FastAdmin 后台与上传服务
 |-- 官网/                               # 官网静态站点
 |-- deploy/                            # Docker Compose 部署配置（脱敏）
+|-- docs/images/                       # README 展示图片
 |-- 项目相关文档/                       # 架构、部署、数据库、接口、手册文档
 |-- 商用支付_IM_存储部署与验收文档.md
 |-- LICENSE
@@ -195,11 +222,6 @@ cp docker/env/admin.env.example docker/env/admin.env
 - 仓库不包含任何真实 `.env`、支付密钥、数据库密码、App 签名证书（keystore）或生产数据，部署时请自行生成并妥善保管。
 - 请勿把真实密钥、后台入口或账号密码提交到公开仓库、Issue 或截图中。
 - 部署到生产环境前，务必修改默认管理员账号密码、限制后台入口访问，并按验收文档完成支付、IM、推送与存储的真实环境验证。
-
-## 相关仓库
-
-- 用户端（uni-app）：[pqiyao/ucooo-client](https://github.com/pqiyao/ucooo-client)
-- 完整系统（本仓库）：[pqiyao/nasai-social-system](https://github.com/pqiyao/nasai-social-system)
 
 ## 开源许可
 
