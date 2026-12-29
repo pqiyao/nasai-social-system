@@ -7,42 +7,30 @@
   [![uni-app](https://img.shields.io/badge/framework-uni--app-2b9939)](https://uniapp.dcloud.net.cn/)
   [![License](https://img.shields.io/badge/license-Apache--2.0-f56c6c)](./LICENSE)
 
-  <p><strong>用户端免费开源 · 完整系统源码可咨询 · 支持部署与二次开发合作</strong></p>
-  <p><a href="#获取完整源码"><strong>获取完整源码与配套后台 →</strong></a></p>
+  <p><strong>用户端 · 服务端 · 管理后台 · 数据库 · 部署配置 全栈开源</strong></p>
+  <p><a href="#完整开源仓库"><strong>查看完整系统源码 →</strong></a></p>
 </div>
 
 ## 项目简介
 
 UCOOO 是一个基于 uni-app 开发的社交应用用户端，围绕用户发现、动态互动、即时聊天和个人中心等核心场景构建，同一套代码可用于 H5、Android 与 iOS。
 
-> **开源范围说明：本仓库仅包含用户端源码。** 服务端、数据库、运营后台、支付配置、IM 服务端、对象存储及生产部署文件不在本仓库中，也不在本次开源范围内。
+本仓库是 UCOOO 的**用户端独立仓库**；配套的服务端、管理后台、数据库与部署配置同样已经完整开源，见下方[完整开源仓库](#完整开源仓库)。
+
+## 完整开源仓库
+
+| 仓库 | 内容 | 地址 |
+| --- | --- | --- |
+| 完整系统 | Hyperf 主后端、FastAdmin 运营后台、用户端 H5 源码、官网、MySQL 数据库脚本、Docker 部署配置、项目文档 | [pqiyao/nasai-social-system](https://github.com/pqiyao/nasai-social-system) |
+| 用户端（本仓库） | uni-app 用户端源码，与完整系统中的 `前端h5/h5` 对应 | [pqiyao/ucooo-client](https://github.com/pqiyao/ucooo-client) |
 
 ## 在线体验
 
 - H5 演示地址：[https://ucooo.tech/](https://ucooo.tech/)
+- 官网：[https://www.ucooo.tech/](https://www.ucooo.tech/)
 - 当前开源版本：`1.3.3`
 
 演示站连接线上服务，请勿提交真实隐私信息、批量注册或进行压力测试。
-
-## 获取完整源码
-
-> **只开源用户端，不代表项目只有用户端。** 如果你想更快落地自己的社交产品，不想从零补齐后端、管理后台、数据库、IM、支付和部署流程，可以联系我了解可直接二次开发的完整项目源码。
-
-完整项目可咨询以下内容：
-
-- 用户端、服务端、管理后台与数据库
-- 即时通讯、支付、对象存储及相关对接方案
-- H5、Android、iOS 构建与部署资料
-- 完整项目部署、二次开发与商业合作
-
-<div align="center">
-  <h3>需要完整源码？加入 QQ 群直接联系</h3>
-  <p><strong>四叶酒馆聊天群：1083699002</strong></p>
-  <img src="./docs/images/qq-group.jpg" width="420" alt="四叶酒馆聊天群二维码">
-  <p><strong>扫码或搜索群号加入，进群请备注：UCOOO 完整源码</strong></p>
-</div>
-
-完整版本、授权方式、交付内容与技术支持范围以群内说明为准。
 
 ## 功能模块
 
@@ -57,11 +45,11 @@ UCOOO 是一个基于 uni-app 开发的社交应用用户端，围绕用户发�
 | 国际化 | 简体中文、繁体中文、英语、日语、韩语、法语、德语 |
 | 客户端能力 | App 更新、消息推送、WebSocket 实时连接、H5 与 App 适配 |
 
-部分功能依赖配套服务端接口或第三方平台配置，单独运行客户端源码时不会自动获得后端能力。
+客户端功能依赖配套服务端接口与第三方平台配置，完整后端源码请查看[完整开源仓库](#完整开源仓库)。
 
 ## 后台管理端展示
 
-以下截图展示 UCOOO 配套后台的运营管理能力。**本仓库仅开源用户端，后台管理端、服务端与数据库源码均不包含在本仓库中。**
+以下截图展示 UCOOO 配套后台的运营管理能力，后台源码位于 [pqiyao/nasai-social-system](https://github.com/pqiyao/nasai-social-system)。
 
 ### 官网推广统计
 
@@ -82,8 +70,6 @@ UCOOO 是一个基于 uni-app 开发的社交应用用户端，围绕用户发�
 ### 多语言与会员配置
 
 ![配套后台多语言与会员配置](./docs/images/admin-language-config.png)
-
-> 想获取与上述后台配套的服务端、数据库和部署资料？请查看[获取完整源码](#获取完整源码)，加入 QQ 群联系。
 
 ## 技术栈
 
@@ -153,17 +139,17 @@ var imProvider = "goeasy"; // goeasy / self / hybrid
 npm test
 ```
 
-## 开源边界
+## 仓库范围
 
-| 本仓库包含 | 本仓库不包含 |
+| 本仓库包含 | 完整系统仓库包含 |
 | --- | --- |
-| 用户端页面与组件 | PHP/Java 等服务端源码 |
-| H5 / Android / iOS 客户端逻辑 | 数据库结构与生产数据 |
-| 多语言资源 | 运营管理后台 |
-| 客户端测试与静态资源 | 支付密钥、证书、环境变量 |
-| 客户端接口调用与实时连接逻辑 | IM 服务端、存储与部署配置 |
+| 用户端页面与组件 | Hyperf 3 主后端（API / WebSocket / 支付 / 推送） |
+| H5 / Android / iOS 客户端逻辑 | FastAdmin 运营管理后台 |
+| 多语言资源 | MySQL 数据库脚本与升级补丁 |
+| 客户端测试与静态资源 | 官网静态站点 |
+| 客户端接口调用与实时连接逻辑 | Docker Compose 部署配置与项目文档 |
 
-关于服务端接口的缺失、私有部署或商业版能力，请不要作为本仓库的 Bug 提交。
+完整系统源码：[https://github.com/pqiyao/nasai-social-system](https://github.com/pqiyao/nasai-social-system)
 
 ## 参与贡献
 
@@ -177,10 +163,11 @@ npm test
 
 本项目仅供技术交流与合法用途。使用者应自行遵守所在地关于隐私、数据保护、内容治理、支付与社交产品运营的法律法规，并对部署、运营及二次开发行为承担责任。
 
-## 交流与合作
+## 交流
 
 - GitHub：[@pqiyao](https://github.com/pqiyao)
 - 项目演示：[ucooo.tech](https://ucooo.tech/)
+- 完整系统：[pqiyao/nasai-social-system](https://github.com/pqiyao/nasai-social-system)
 - QQ 群：`1083699002`（四叶酒馆聊天群）
 
-如果这个项目对你有帮助，可以通过 Star 关注后续更新；需要完整源码、部署支持或项目合作，请加入 QQ 群联系。
+如果这个项目对你有帮助，欢迎 Star 关注后续更新。
