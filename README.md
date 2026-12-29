@@ -9,7 +9,7 @@
   [![License](https://img.shields.io/badge/license-Apache--2.0-f56c6c)](./LICENSE)
 </div>
 
-UCOOO（纳赛祥海外社交）是一套面向海外场景的**多语言社交 / 交友应用完整全栈源码**，包含 uni-app 用户端（H5 / Android / iOS）、Hyperf 3 主后端、FastAdmin 运营后台、官网、MySQL 数据库脚本与 Docker 部署配置。
+UCOOO 是一套面向海外场景的**多语言社交 / 交友应用完整全栈源码**，包含 uni-app 用户端（H5 / Android / iOS）、Hyperf 3 主后端、FastAdmin 运营后台、官网、MySQL 数据库脚本与 Docker 部署配置。
 
 > 本仓库是 UCOOO 唯一主仓库，用户端、后端、后台、数据库、部署配置与完整提交历史均在此维护。
 
@@ -124,8 +124,8 @@ Hyperf / FastAdmin
 ### 1. 克隆仓库并安装依赖
 
 ```bash
-git clone https://github.com/pqiyao/nasai-social-system.git
-cd nasai-social-system
+git clone https://github.com/pqiyao/ucooo.git
+cd ucooo
 
 # Hyperf 主后端
 cd "后端+数据库 (1)/haiwaishejiao/tony.windwardasia.com"

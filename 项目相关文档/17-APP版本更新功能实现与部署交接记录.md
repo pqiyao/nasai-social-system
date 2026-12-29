@@ -118,7 +118,7 @@ APP 内不会静默下载或自动安装 APK。官网 APK 地址会交给系统�
 已生成的 APP 资源位于：
 
 ```text
-C:\Users\yao\Desktop\纳赛祥海外社交源码\项目系统\前端h5\h5\unpackage\resources
+C:\Users\yao\Desktop\ucooo\项目系统\前端h5\h5\unpackage\resources
 ```
 
 这些结果证明源码和资源编译链路可用，不代表数据库、线上接口和正式 APK 已部署完成。

@@ -2,7 +2,7 @@
 
 更新时间：2026-07-21
 
-本文档目录是 `C:\Users\yao\Desktop\纳赛祥海外社交源码\项目系统\项目相关文档` 的入口。后续改功能、部署、排障、交接，优先从这里进入，不再新增零散的临时说明文件。
+本文档目录是 `C:\Users\yao\Desktop\ucooo\项目系统\项目相关文档` 的入口。后续改功能、部署、排障、交接，优先从这里进入，不再新增零散的临时说明文件。
 
 ## 1. 文档阅读顺序
 
@@ -35,7 +35,7 @@
 
 | 类型 | 路径 |
 | --- | --- |
-| 项目根目录 | `C:\Users\yao\Desktop\纳赛祥海外社交源码\项目系统` |
+| 项目根目录 | `C:\Users\yao\Desktop\ucooo\项目系统` |
 | 用户端前端 | `前端h5\h5` |
 | Hyperf API/WebSocket | `后端+数据库 (1)\haiwaishejiao\tony.windwardasia.com` |
 | FastAdmin 后台 | `后端+数据库 (1)\haiwaishejiao\tonyweb.windwardasia.com` |

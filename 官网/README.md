@@ -40,7 +40,7 @@ window.UCOOO_SITE_CONFIG = {
 ```powershell
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-Set-Location -LiteralPath 'C:\Users\yao\Desktop\纳赛祥海外社交源码\项目系统\官网'
+Set-Location -LiteralPath 'C:\Users\yao\Desktop\ucooo\项目系统\官网'
 $server = Start-Process -FilePath 'python' -ArgumentList @('-m', 'http.server', '4177', '--bind', '127.0.0.1') -PassThru -WindowStyle Hidden
 $deadline = (Get-Date).AddSeconds(10)
 do {
