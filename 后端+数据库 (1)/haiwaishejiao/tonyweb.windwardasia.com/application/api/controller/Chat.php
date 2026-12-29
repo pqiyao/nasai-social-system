@@ -10,6 +10,11 @@ class Chat extends Api
     protected $noNeedLogin = [];
     protected $noNeedRight = '*';
 
+    protected function _initialize()
+    {
+        $this->error('Not Found', null, 404);
+    }
+
     protected function nowMs()
     {
         return (int) round(microtime(true) * 1000);

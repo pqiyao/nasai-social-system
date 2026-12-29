@@ -13,21 +13,40 @@ use Hyperf\Di\Annotation\Inject;
 use Hyperf\DbConnection\Db;
 use Hyperf\Redis\Redis;
 use Swoole\Http\Request;
+use Swoole\Timer;
 use Swoole\WebSocket\Server;
 
 class ChatWebSocketController implements OnOpenInterface, OnMessageInterface, OnCloseInterface
 {
+    private const AUTH_TIMEOUT_MS = 10000;
+
     #[Inject]
     private ChatDeliveryService $deliveryService;
 
     #[Inject]
     private Redis $redis;
 
+    /** @var array<int, string> */
+    private array $pendingAuth = [];
+
     public function onOpen($server, $request): void
     {
-        $this->push($server, (int)$request->fd, [
+        $fd = (int)$request->fd;
+        $authToken = bin2hex(random_bytes(16));
+        $this->pendingAuth[$fd] = $authToken;
+        Timer::after(self::AUTH_TIMEOUT_MS, function () use ($server, $fd, $authToken): void {
+            if (($this->pendingAuth[$fd] ?? '') !== $authToken) {
+                return;
+            }
+            unset($this->pendingAuth[$fd]);
+            if (!method_exists($server, 'isEstablished') || $server->isEstablished($fd)) {
+                $server->close($fd);
+            }
+        });
+
+        $this->push($server, $fd, [
             'type' => 'connected',
-            'data' => ['fd' => (int)$request->fd],
+            'data' => ['fd' => $fd],
         ]);
     }
 
@@ -55,6 +74,7 @@ class ChatWebSocketController implements OnOpenInterface, OnMessageInterface, On
                 return;
             }
 
+            unset($this->pendingAuth[$fd]);
             $this->deliveryService->bindConnection($userId, $fd);
             $this->push($server, $fd, [
                 'type' => 'auth_ok',
@@ -83,6 +103,7 @@ class ChatWebSocketController implements OnOpenInterface, OnMessageInterface, On
 
     public function onClose($server, int $fd, int $reactorId): void
     {
+        unset($this->pendingAuth[$fd]);
         $this->deliveryService->unbindConnection($fd);
     }
 

@@ -259,22 +259,22 @@ class Config extends Backend
                 } else {
                     $params['content'] = '';
                 }
-                $result = false;
                 try {
-                    $result = $this->model->create($params);
-                } catch (Exception $e) {
+                    Db::transaction(function () use ($params) {
+                        $result = $this->model->create($params);
+                        if ($result === false) {
+                            throw new Exception($this->model->getError());
+                        }
+                        if (!ConfigModel::refreshFile(false)) {
+                            throw new Exception('配置文件刷新失败');
+                        }
+                    });
+                    ConfigModel::refreshRedis();
+                } catch (\Throwable $e) {
+                    $this->restoreConfigFileAfterRollback();
                     $this->error($e->getMessage());
                 }
-                if ($result !== false) {
-                    try {
-                        ConfigModel::refreshFile();
-                    } catch (Exception $e) {
-                        $this->error($e->getMessage());
-                    }
-                    $this->success();
-                } else {
-                    $this->error($this->model->getError());
-                }
+                $this->success();
             }
             $this->error(__('Parameter %s can not be empty', ''));
         }
@@ -362,11 +362,15 @@ class Config extends Backend
 					}
 					Db::transaction(function () use ($configList) {
 						$this->model->allowField(true)->saveAll($configList);
+						if (!ConfigModel::refreshFile(false)) {
+							throw new Exception('配置文件刷新失败');
+						}
 					});
 					foreach ($redisValues as $name => $value) {
 						$this->syncGlobalConfigValue($name, $value);
 					}
-                } catch (Exception $e) {
+                } catch (\Throwable $e) {
+                    $this->restoreConfigFileAfterRollback();
                     $this->error($e->getMessage());
 				} finally {
 					if ($identityLockAcquired) {
@@ -378,11 +382,6 @@ class Config extends Backend
                 }
                 if (isset($row['male_face_auth_enabled'])) {
                     $this->syncGlobalConfigValue('male_face_auth_enabled', (string)$row['male_face_auth_enabled']);
-                }
-                try {
-                    ConfigModel::refreshFile();
-                } catch (Exception $e) {
-                    $this->error($e->getMessage());
                 }
                 ThirdpartyConfig::afterSave($row);
                 if (isset($row['female_face_auth_enabled']) && (string)$row['female_face_auth_enabled'] === '0') {
@@ -430,14 +429,31 @@ class Config extends Backend
         $config = ConfigModel::getByName($name);
         if ($name && $config) {
             try {
-                $config->delete();
-                ConfigModel::refreshFile();
-            } catch (Exception $e) {
+                Db::transaction(function () use ($config) {
+                    if ($config->delete() === false) {
+                        throw new Exception($config->getError());
+                    }
+                    if (!ConfigModel::refreshFile(false)) {
+                        throw new Exception('配置文件刷新失败');
+                    }
+                });
+                ConfigModel::refreshRedis();
+            } catch (\Throwable $e) {
+                $this->restoreConfigFileAfterRollback();
                 $this->error($e->getMessage());
             }
             $this->success();
         } else {
             $this->error(__('Invalid parameters'));
+        }
+    }
+
+    private function restoreConfigFileAfterRollback()
+    {
+        try {
+            ConfigModel::refreshFile(false);
+        } catch (\Throwable $ignored) {
+            // Atomic replacement leaves the previous file intact when writing fails.
         }
     }
 

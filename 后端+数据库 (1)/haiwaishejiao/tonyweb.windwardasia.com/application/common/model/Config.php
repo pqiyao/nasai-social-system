@@ -203,7 +203,7 @@ class Config extends Model
     /**
      * 刷新配置文件
      */
-    public static function refreshFile()
+    public static function refreshFile($syncRedis = true)
     {
         //如果没有配置权限无法进行修改
         if (!\app\admin\library\Auth::instance()->check('general/config/edit')) {
@@ -225,13 +225,63 @@ class Config extends Model
             if($v['id']=='76'){Db::name('user')->where('id',$value['value'])->update(['forever_on'=>'2']);}
         }
         
-        $prefix = Env::get('redis.redis_prefix');
-        $Redis = (new Redis())->handler;
-        $Redis->hmset($prefix.'global_config',$global_config);
-        file_put_contents(
-            CONF_PATH . 'extra' . DS . 'site.php',
-            '<?php' . "\n\nreturn " . var_export_short($config) . ";\n"
-        );
+        $path = CONF_PATH . 'extra' . DS . 'site.php';
+        $directory = dirname($path);
+        if (!is_dir($directory) || !is_writable($directory)) {
+            throw new \RuntimeException('配置目录不可写，请检查 application/extra 权限');
+        }
+
+        $content = '<?php' . "\n\nreturn " . var_export_short($config) . ";\n";
+        $tempPath = tempnam($directory, 'site.');
+        if ($tempPath === false) {
+            throw new \RuntimeException('无法创建临时配置文件');
+        }
+
+        try {
+            $written = file_put_contents($tempPath, $content, LOCK_EX);
+            if ($written !== strlen($content)) {
+                throw new \RuntimeException('配置文件写入不完整');
+            }
+            if (!chmod($tempPath, 0664)) {
+                throw new \RuntimeException('无法设置配置文件权限');
+            }
+            if (!rename($tempPath, $path)) {
+                throw new \RuntimeException('配置文件原子替换失败');
+            }
+        } finally {
+            if (is_file($tempPath)) {
+                @unlink($tempPath);
+            }
+        }
+
+        if ($syncRedis) {
+            self::refreshRedis($global_config);
+        }
+        return true;
+    }
+
+    public static function refreshRedis(array $globalConfig = null)
+    {
+        try {
+            if ($globalConfig === null) {
+                $globalConfig = [];
+                foreach (self::all() as $item) {
+                    $globalConfig[(string)$item['name']] = $item['value'];
+                }
+            }
+            $prefix = Env::get('redis.redis_prefix');
+            $Redis = (new Redis())->handler;
+            $key = $prefix . 'global_config';
+            $Redis->multi();
+            $Redis->del($key);
+            if ($globalConfig) {
+                $Redis->hmset($key, $globalConfig);
+            }
+            $Redis->exec();
+        } catch (\Throwable $ignored) {
+            // Redis is a cache; database and site.php remain the source of truth.
+            return false;
+        }
         return true;
     }
 

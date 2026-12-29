@@ -33,6 +33,8 @@ return [
         Constant::OPTION_MAX_REQUEST => 100000,
         Constant::OPTION_SOCKET_BUFFER_SIZE => 2 * 1024 * 1024,
         Constant::OPTION_BUFFER_OUTPUT_SIZE => 2 * 1024 * 1024,
+        Constant::OPTION_HEARTBEAT_CHECK_INTERVAL => 30,
+        Constant::OPTION_HEARTBEAT_IDLE_TIME => 90,
         'task_worker_num' => 1,
         'task_enable_coroutine' => false,
         'document_root' => BASE_PATH . '/public',

@@ -97,7 +97,8 @@ class CommercialReadinessCommand extends HyperfCommand
 
         $failed = count(array_filter($this->checks, static fn(bool $passed): bool => !$passed));
         $this->line(sprintf('Summary: %d passed, %d failed', count($this->checks) - $failed, $failed), $failed === 0 ? 'info' : 'error');
-        return $failed === 0 ? 0 : 1;
+        $this->exitCode = $failed === 0 ? 0 : 1;
+        return $this->exitCode;
     }
 
     private function configured(string $name): bool
@@ -234,7 +235,7 @@ class CommercialReadinessCommand extends HyperfCommand
                 );
                 $found = [];
                 foreach ($rows as $row) {
-                    $found[(string)($row->column_name ?? '')] = true;
+                    $found[(string)$this->rowValue($row, 'column_name', '')] = true;
                 }
                 if (array_diff($columns, array_keys($found))) {
                     return false;
@@ -278,9 +279,9 @@ class CommercialReadinessCommand extends HyperfCommand
                 );
                 $found = [];
                 foreach ($rows as $row) {
-                    $name = (string)($row->index_name ?? '');
-                    $found[$name]['unique'] = (int)($row->non_unique ?? 1) === 0;
-                    $found[$name]['columns'][] = (string)($row->column_name ?? '');
+                    $name = (string)$this->rowValue($row, 'index_name', '');
+                    $found[$name]['unique'] = (int)$this->rowValue($row, 'non_unique', 1) === 0;
+                    $found[$name]['columns'][] = (string)$this->rowValue($row, 'column_name', '');
                 }
                 foreach ($indexes as $name => [$unique, $columns]) {
                     if (!isset($found[$name])
@@ -303,6 +304,25 @@ class CommercialReadinessCommand extends HyperfCommand
             throw new \RuntimeException('invalid DB_PREFIX');
         }
         return $prefix . $table;
+    }
+
+    private function rowValue($row, string $key, $default = null)
+    {
+        if (is_array($row)) {
+            if (array_key_exists($key, $row)) {
+                return $row[$key];
+            }
+            foreach ($row as $rowKey => $value) {
+                if (strcasecmp((string)$rowKey, $key) === 0) {
+                    return $value;
+                }
+            }
+            return $default;
+        }
+        if (is_object($row)) {
+            return $this->rowValue(get_object_vars($row), $key, $default);
+        }
+        return $default;
     }
 
     private function check(string $name, bool $passed): void
